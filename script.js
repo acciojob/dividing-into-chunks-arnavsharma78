@@ -2,6 +2,32 @@ const arr = [1, 2, 3, 4, 1, 0, 2, 2];
 
 const divide = (arr, n) => {
   // Write your code here
+	if (!Array.isArray(arr) || arr.length === 0) {
+    return [];
+  }
+
+  const result = [];
+  let currentSubarray = [];
+  let currentSum = 0;
+
+  for (let i = 0; i < arr.length; i++) {
+    const val = arr[i];
+
+    if (currentSubarray.length > 0 && currentSum + val > n) {
+      result.push(currentSubarray);
+      currentSubarray = [val];
+      currentSum = val;
+    } else {
+      currentSubarray.push(val);
+      currentSum += val;
+    }
+  }
+
+  if (currentSubarray.length > 0) {
+    result.push(currentSubarray);
+  }
+
+  return result;
 };
 
 const n = prompt("Enter n: ");
